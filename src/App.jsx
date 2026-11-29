@@ -13,7 +13,12 @@ const setMode = (mode) => {
 }
 
 if (isPlaying) {
-    return <Game mode={btnSelectedMode} />;
+    return (
+      <Game 
+        mode={btnSelectedMode} 
+        onBack={() => setIsPlaying(false)} // Por si quieres un botón "Volver" en Game
+      />
+    );
   }
 
   return (
@@ -57,7 +62,6 @@ if (isPlaying) {
             </div>
           </div>
         </div>
-
       </section>
     </>
   )

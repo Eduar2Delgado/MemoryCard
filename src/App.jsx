@@ -5,8 +5,8 @@ import Game from './Game'
 
 function App() {
 const [btnSelectedMode, setSelected] = useState(null);
-
 const [isPlaying, setIsPlaying] = useState(false);
+const [score, setScore] = useState(0);
 
 const setMode = (mode) => {
   setSelected((prev) => (prev === mode ? null : mode));
@@ -23,13 +23,14 @@ if (isPlaying) {
 
   return (
     <>
+      <div className='title'>
+        <h1>Pokemon</h1>
+        <h2>Memory</h2>
+        <h1>Game</h1>
+      </div>
       <section className='container'>
         <div className='grid'>
-          <div className='title'>
-            <h1>Pokemon</h1>
-            <h2>Memory</h2>
-            <h1>Game</h1>
-          </div>
+          
           <div className='actions'>
             <button type='button' 
             id='playBtn' 

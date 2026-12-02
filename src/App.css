@@ -1,24 +1,23 @@
 .container {
-  display: grid;
-  min-height: calc(100svh - 48px);
-  place-items: center;
+  display: flex;
+  width: fit-content;
+  max-width: calc(100% - 32px);
   margin: 24px auto;
-  padding: clamp(24px, 5vw, 56px);
-  width: min(860px, calc(100% - 32px));
+  padding: 0;
   box-sizing: border-box;
-  border: 1px solid var(--border);
-  border-radius: clamp(18px, 4vw, 28px);
-  background: var(--panel);
-  box-shadow: 0 20px 60px rgb(9 26 54 / 22%);
-  backdrop-filter: blur(2px);
 }
 
 .grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: clamp(28px, 7vw, 88px);
-  width: min(100%, 680px);
+  gap: 20px;
+  width: max-content;
+  max-width: 100%;
+}
+
+.title{
+  padding-bottom: 40px;
 }
 
 .title h1,
@@ -39,16 +38,17 @@
 
 .actions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
+  width: min(280px, calc(100vw - 48px));
 }
 
 .actions button {
   min-width: 0;
-  min-height: 56px;
-  padding: 12px 8px;
+  min-height: 52px;
+  padding: 10px 12px;
   border: 2px solid var(--accent-border);
-  border-radius: 12px;
+  border-radius: 999px;
   background: var(--accent-bg);
   color: var(--action-text);
   font-family: var(--pokemon-text), sans-serif;
@@ -69,9 +69,11 @@
   --accent-hover: #f2b705;
   --accent-hover-border: #754700;
   display: flex;
+  min-height: 64px;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
 }
 
 #playBtn img {
@@ -101,39 +103,46 @@
   --accent-hover: #f2b705;
 }
 
-@media (max-width: 600px) {
-  .container {
-    min-height: calc(100svh - 24px);
-    margin: 12px auto;
-    padding: clamp(24px, 8vw, 40px);
-  }
-
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(28px, 8vh, 52px);
-    justify-items: center;
-    text-align: center;
-  }
-
-  .actions {
-    width: min(100%, 360px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .actions button {
     transition: none;
   }
 }
 
-.scoreBoard{
-  border: 2px solid var(--accent-border);
+.scoreBoard {
+  width: min(360px, calc(100vw - 48px));
+  padding: 12px 16px;
+  border: 2px solid #00a5e8;
   border-radius: 12px;
+  background: rgb(10 37 63 / 88%);
+  color: #fff;
+  box-shadow: 0 6px 0 rgb(0 61 104 / 70%);
 }
 
-.gridModes
-{
+.scoreBoard h1 {
+  margin: 0 0 10px;
+  color: #64d9ff;
+  font-size: clamp(1rem, 4vw, 1.25rem);
+}
+
+.gridModes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-
+  align-items: center;
+  gap: 8px;
 }
+
+.gridModes p {
+  margin: 4px 0;
+  color: #64d9ff;
+  font-size: clamp(0.65rem, 2.8vw, 0.8rem);
+  text-transform: uppercase;
+}
+
+.gridModes.points p {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+

@@ -41,6 +41,7 @@ function Game({ mode, onBack }){
   const [allPokemons, setAllPokemons] = useState([]);
   const [visiblePokemons, setVisiblePokemons] = useState([]);
   const [clickedIds, setClickedIds] = useState([]);
+  const [score, setScore] = useState(0);
 
     useEffect(() => {
     let ignore = false;
@@ -84,6 +85,7 @@ function Game({ mode, onBack }){
         const updatedClicked = [...clickedIds, id];
         setClickedIds(updatedClicked);
 
+        setScore((currentScore) => currentScore + 1);
         setVisiblePokemons(getNextRoundCards(allPokemons, updatedClicked));
     };
 

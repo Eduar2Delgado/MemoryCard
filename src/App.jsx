@@ -6,7 +6,6 @@ import Game from './Game'
 function App() {
 const [btnSelectedMode, setSelected] = useState(null);
 const [isPlaying, setIsPlaying] = useState(false);
-const [score, setScore] = useState(0);
 
 const setMode = (mode) => {
   setSelected((prev) => (prev === mode ? null : mode));

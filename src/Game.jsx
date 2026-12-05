@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import './Game.css'
+import './PokeballLoader.css'
 
 const CARD_COUNTS = {
   easy: 70,
   medium: 100,
   hard: 120,
 };
+
 
 function getNextRoundCards(allPokemons, clickedIds) {
   // Separamos los disponibles de los ya clicados
@@ -36,59 +38,81 @@ function getNextRoundCards(allPokemons, clickedIds) {
   return roundSelection.sort(() => Math.random() - 0.5);
 }
 
-function Game({ mode, onBack }){
+function Game({ mode, onBack, onUpdateBestScore }){
 
   const [allPokemons, setAllPokemons] = useState([]);
   const [visiblePokemons, setVisiblePokemons] = useState([]);
   const [clickedIds, setClickedIds] = useState([]);
-  const [score, setScore] = useState(0);
+  const [isLoading, setIsLoading] = useState(true); 
 
-    useEffect(() => {
+  useEffect(() => {
     let ignore = false;
 
     async function fetchPokemons() {
-      if (!ignore) {
-      const cantidad = CARD_COUNTS[mode] || 6;
-      const randomOffset = Math.floor(Math.random() * 150);
-      const response = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${cantidad}&offset=${randomOffset}`);
-      const data = await response.json();
+      setIsLoading(true);
+      try {
+        const cantidad = CARD_COUNTS[mode] || 6;
+        const randomOffset = Math.floor(Math.random() * 150);
+        const response = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${cantidad}&offset=${randomOffset}`);
+        const data = await response.json();
 
-      const formattedPokemons = data.results.map((pokemon) => {
-      const id = pokemon.url.split('/').filter(Boolean).pop();
-      return {
-        id,
-        name: pokemon.name,
-        image: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`
-      };
-    });
+        const formattedPokemons = data.results.map((pokemon) => {
+          const id = pokemon.url.split('/').filter(Boolean).pop();
+          return {
+            id,
+            name: pokemon.name,
+            image: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`
+          };
+        });
 
-    setAllPokemons(formattedPokemons);      
-    setVisiblePokemons(getNextRoundCards(formattedPokemons, []));
+        if (!ignore) {
+          setAllPokemons(formattedPokemons);
+          setVisiblePokemons(getNextRoundCards(formattedPokemons, []));
+        }
+      } catch (error) {
+        if (!ignore) {
+          console.error('Error al cargar los Pokémon:', error);
+        }
+      } finally {
+        if (!ignore) {
+          setIsLoading(false);
+        }
       }
     }
+
     fetchPokemons();
 
     return () => {
-    ignore = true;
+      ignore = true;
     };
-    }, [mode]);
+  }, [mode]);
 
-    const handleCardClick = (id) =>
-    {
-        if(clickedIds.includes(id))
-        {
-          alert("¡Perdiste! Ya habías elegido este Pokémon.");
-          setClickedIds([]);
-          return;
-        }
+const handleCardClick = (id) =>
+{
+  if(clickedIds.includes(id))
+  {
+    alert("¡Perdiste! Ya habías elegido este Pokémon.");
+    setClickedIds([]);
+    onUpdateBestScore(clickedIds.length);
+    onBack();
+    return;
+  }
 
-        const updatedClicked = [...clickedIds, id];
-        setClickedIds(updatedClicked);
+  const updatedClicked = [...clickedIds, id];
+  setClickedIds(updatedClicked);
 
-        setScore((currentScore) => currentScore + 1);
-        setVisiblePokemons(getNextRoundCards(allPokemons, updatedClicked));
-    };
+  setVisiblePokemons(getNextRoundCards(allPokemons, updatedClicked));
+};
 
+
+    if (isLoading) {
+      return (
+        <div className="loader-container">
+          <div className="pokeball"></div>
+          <p className="loader-text">Buscando Pokémon salvajes...</p>
+        </div>
+      );
+    }
     return(
         <>
         <header className='gameHeader'>
@@ -127,8 +151,6 @@ function Game({ mode, onBack }){
               ))}
             </div>
         </section>
-
-
         </>
     )
 

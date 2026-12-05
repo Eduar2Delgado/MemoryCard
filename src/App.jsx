@@ -7,18 +7,33 @@ function App() {
 const [btnSelectedMode, setSelected] = useState(null);
 const [isPlaying, setIsPlaying] = useState(false);
 
+const [bestScores, setBestScore] = 
+useState({
+  easy: 0,
+  medium: 0,
+  hard: 0});
+
 const setMode = (mode) => {
   setSelected((prev) => (prev === mode ? null : mode));
 }
+
+const updateBestScore = (newScore) => {
+  setBestScore((prev) => ({
+    ...prev,
+    [btnSelectedMode]: Math.max(prev[btnSelectedMode], newScore),
+  }));
+};
 
 if (isPlaying) {
     return (
       <Game 
         mode={btnSelectedMode} 
         onBack={() => setIsPlaying(false)} // Por si quieres un botón "Volver" en Game
+        onUpdateBestScore={updateBestScore} // Actualizar HighScore
       />
     );
-  }
+}
+
 
   return (
     <>
@@ -50,9 +65,9 @@ if (isPlaying) {
                 <p>Hard</p>
               </div>
               <div className='gridModes points'>
-                <p>0</p>
-                <p>0</p>
-                <p>0</p>
+                <p>{bestScores.easy}</p>
+                <p>{bestScores.medium}</p>
+                <p>{bestScores.hard}</p>
               </div>
               <div className='gridModes'>
                 <p>Best</p>
